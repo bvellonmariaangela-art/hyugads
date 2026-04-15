@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hyugads Website</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Luckiest+Guy&display=swap" rel="stylesheet">
+
+    <style>
+        /* GLOBAL STYLES */
+        body {
+            margin: 0;
+            background-color: black;
+            font-family: 'Inter', sans-serif;
+            color: white;
+            scroll-behavior: smooth;
+        }
+
+        .background-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-image: url("Hyugads baby.gif");
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+            filter: brightness(0.5);
+        }
+
+        /* NEW LOGO STYLES */
+        .logo-header {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding-top: 80px; /* Space above logo */
+            margin-bottom: -40px; /* Pulls navigation closer */
+        }
+
+        .main-logo {
+            width: 100%;
+            max-width: 600px; /* Adjust size as needed */
+            height: auto;
+            filter: drop-shadow(0 0 15px rgb(255, 255, 255));
+        }
+
+        /* NAVBAR SLIDER LOGIC */
+        .navbar-container {
+            position: sticky; /* Sticky works better with a header above it */
+            top: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            z-index: 1000;
+            margin-top: 20px;
+        }
+
+        .pill-nav {
+            position: relative;
+            display: flex;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 5px;
+            border-radius: 50px;
+            border: 1px solid #ffffff;
+        }
+
+        .nav-slider {
+            position: absolute;
+            height: calc(100% - 10px);
+            background: white;
+            border-radius: 40px;
+            transition: all 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+            z-index: 0;
+        }
+
+        .pill-nav a {
+            position: relative;
+            color: #ffffff;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            z-index: 1;
+            transition: color 0.3s;
+        }
+
+        .pill-nav a.active { color: black !important; }
+
+        /* SECTIONS */
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+        }
+
+        .content-box {
+            background: rgba(0, 0, 0, 0.8);
+            width: 90%;
+            max-width: 1100px;
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            border: 2px solid #ffffff;
+        }
+
+        .title-text {
+            font-family: 'Luckiest Guy', cursive;
+            font-size: clamp(40px, 8vw, 90px);
+            color: #ffffff;
+            margin: 0 0 40px 0;
+            text-shadow: 0 0 20px rgba(0, 0, 0, 0.226);
+        }
+
+        /* MEMBER CARDS WITH LED GLOW */
+        .member-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #0d0d0d;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgb(255, 0, 0);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            animation: cardLedPulse 2s infinite alternate ease-in-out;
+        }
+
+        @keyframes cardLedPulse {
+            0% { box-shadow: 0 0 10px rgba(46, 48, 46, 0.4); border-color: rgba(50, 205, 50, 0.1); }
+            100% { box-shadow: 0 0 25px rgba(255, 255, 255, 0.7); border-color: rgb(255, 0, 0); }
+        }
+
+        .member-card:hover { transform: translateY(-8px) scale(1.02); }
+
+        .discord-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .profile-pic {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 4px solid #ffffff;
+            object-fit: cover;
+            margin-bottom: 15px;
+            background: #222;
+        }
+
+        .display-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ff0000;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 40px 0 20px 0;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .creator-name {
+            color: #ff0000;
+            font-weight: bold;
+            text-shadow: 0 0 5px #ffffff, 0 0 10px #ffffff;
+            margin-left: 5px;
+        }
+
+        /* Container for each generation group */
+.gen-section {
+    width: 100%;
+    margin-bottom: 60px; /* Space between the rows */
+    display: block; /* Forces it to take full width */
+}
+
+/* The Label - this is what was broken in your screenshot */
+.gen-label {
+    display: block; /* Forces cards to go BELOW the text */
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+}
+
+/* The Row of Cards */
+.card-row {
+    display: flex;
+    flex-wrap: wrap; /* Allows siblings to wrap to next line if there are many */
+    justify-content: center; /* Keeps cards centered like your drawing */
+    gap: 25px;
+}
+    </style>
+</head>
+<body onclick="playMusic()">
+
+    <audio id="bg-music" loop>
+        <source src="YOUNG MOOLAH FREESTYLE [OFFICIAL LYRIC VIDEO] - NIO (youtube).mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="background-fixed"></div>
+
+    <div class="navbar-container">
+        <nav class="pill-nav" id="mainNav">
+            <div class="nav-slider" id="slider"></div>
+            <a href="#collins" class="nav-link active">Hyugads</a>
+            <a href="#members" class="nav-link">Members</a>
+            <a href="#relatives" class="nav-link">Relatives</a>
+        </nav>
+    </div>
+
+    <section id="collins">
+        <div class="content-box">
+            <h1 class="title-text">HYUGADS</h1>
+<p style="font-size: 1.2rem; font-weight: bold; color: #ffffff70;">The Iron Roots: The Hyugads Legacy</p>
+<p style="line-height: 1.6; text-align: justify; opacity: 0.9;">
+    In the underworld’s chaotic history, names rise and fall like the tide, but the Hyugads were the bedrock. Founded by Akira and Whatt, the family was never meant to be a mere organization—it was a blood-bound pact. They were the keepers of the old code: No one left behind, and no betrayal left unpunished.<br><br>
+    The world knows the Hyugads for their strength, but their true power lies in their memory. When the world turned its back on those who were framed and discarded, the Hyugads opened their doors. It was here that Aan and the rest of the brothers maintained the line, serving as the shadow guardians of the city. They were the ones who saw through the lies when Aria was betrayed, choosing the truth of their bond over the politics of the streets.<br><br>
+    To be a Hyugad is to be part of a machine where every gear is vital. They are the strategists of the dark and the enforcers of the light. While other families sought to expand through greed, the Hyugads expanded through honor. They provided the spark for the Collins dynasty, not as masters, but as brothers-in-arms.<br><br>
+    Today, the Hyugads stand as a testament to the fact that power is not taken—it is earned through decades of silence, steel, and sacrifice. They are the roots that hold the soil together, ensuring that even when the city burns, the family remains standing.
+</p>
+            </p>
+        </div>
+    </section>
+
+    <section id="members">
+<div class="members-hierarchy">
+
+<div class="gen-section">
+            <div class="gen-label">1ST GENERATION: HEADS OF THE FAMILY</div>
+            <div class="card-row">
+                <div class="member-card"><img src="akira.png" class="profile-pic"><div class="display-name">Akira Hyugads</div></div>
+                <div class="member-card"><img src="head2.jpg" class="profile-pic"><div class="display-name">Kaizen Hyugads</div></div>
+                <div class="member-card"><img src="head3.jpg" class="profile-pic"><div class="display-name">Gen Hyugads</div></div>
+                <div class="member-card"><img src="whatt.png" class="profile-pic"><div class="display-name">Whatt Hyugads</div></div>
+                <div class="member-card"><img src="aan.png" class="profile-pic"><div class="display-name">Aan Hyugads</div></div>
+                <div class="member-card"><img src="trap.png" class="profile-pic"><div class="display-name">Trap Hyugads</div></div>
+                <div class="member-card"><img src="Screenshot_2026-04-09-14-44-22-592_com.zhiliaoapp.musically.jpg" class="profile-pic"><div class="display-name">Aria Hyugads Collins</div></div>
+            </div>
+        </div>
+
+        <div class="gen-section">
+            <div class="gen-label">2ND GENERATION</div>
+            <div class="card-row">
+                <div class="member-card"><img src="ante.png" class="profile-pic"><div class="display-name">Antec Hyugads</div></div>
+                <div class="member-card"><img src="zack.png" class="profile-pic"><div class="display-name">Zack Hyugads</div></div>
+                <div class="member-card"><img src="predi.png" class="profile-pic"><div class="display-name">Predict Hyugads</div></div>
+                <div class="member-card"><img src="sib4.jpg" class="profile-pic"><div class="display-name">Rhenjie Hyugads</div></div>
+                <div class="member-card"><img src="light.png" class="profile-pic"><div class="display-name">Light Hyugads</div></div>
+                <div class="member-card"><img src="kuce.png" class="profile-pic"><div class="display-name">Kuce Hyugads Xanthippe</div></div>
+                <div class="member-card"><img src="yuri.png" class="profile-pic"><div class="display-name">Yuri Hyugads</div></div>
+                <div class="member-card"><img src="matsu.png" class="profile-pic"><div class="display-name">Matsu Surrenos Hyugads</div></div>
+                <div class="member-card"><img src="manjiro.png" class="profile-pic"><div class="display-name">Manjiro Hyugads</div></div>
+                <div class="member-card"><img src="paul.png" class="profile-pic"><div class="display-name">Paul Hyugads</div></div>
+                <div class="member-card"><img src="saito.jpg" class="profile-pic"><div class="display-name">Saito Hyugads</div></div>
+                <div class="member-card"><img src="agila.png" class="profile-pic"><div class="display-name">Agila Hyugads</div></div>
+                <div class="member-card"><img src="leonardo.png" class="profile-pic"><div class="display-name">Leonard Hyugads</div></div>
+                <div class="member-card"><img src="Drix.jpg" class="profile-pic"><div class="display-name">Drix Collins</div></div>
+                <div class="member-card"><img src="Angelo.jpg" class="profile-pic"><div class="display-name">Angelo Collins</div></div>
+                <div class="member-card"><img src="Terpz.jpg" class="profile-pic"><div class="display-name">Terpz Collins</div></div>
+                <div class="member-card"><img src="sib17.jpg" class="profile-pic"><div class="display-name">Key Collins</div></div>
+                <div class="member-card"><img src="sib18.jpg" class="profile-pic"><div class="display-name">Kenji Collins</div></div>
+                <div class="member-card"><img src="Santino.jpg" class="profile-pic"><div class="display-name">Santio Collins</div></div>
+                <div class="member-card"><img src="Duko.jpg" class="profile-pic"><div class="display-name">Duko Collins</div></div>
+            </div>
+        </div>
+
+        <div class="gen-section">
+            <div class="gen-label">3RD GENERATION</div>
+            <div class="card-row">
+                <div class="member-card"><img src="uno.png" class="profile-pic"><div class="display-name">Uno Hyugads</div></div>
+                <div class="member-card"><img src="g3_2.jpg" class="profile-pic"><div class="display-name">Ace Hyugads</div></div>
+                <div class="member-card"><img src="sanji.png" class="profile-pic"><div class="display-name">Sanji Hyugads</div></div>
+            </div>
+        </div>
+
+    </div>
+
+        </div>
+    </div>
+
+</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="relatives">
+        <div class="content-box">
+            <h1 class="title-text">COLLINS</h1>
+            <h1 class="title-text">ICHINOMIYA</h1>            
+        </div>
+    </section>
+
+    <footer>
+        Created by <span class="creator-name">Aria Hyugads</span>
+    </footer>
+
+    <script>
+        const links = document.querySelectorAll('.nav-link');
+        const slider = document.getElementById('slider');
+        const music = document.getElementById('bg-music');
+
+        function moveSlider(element) {
+            if(!element) return;
+            slider.style.width = element.offsetWidth + "px";
+            slider.style.left = element.offsetLeft + "px";
+            links.forEach(link => link.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        function playMusic() {
+            music.play();
+        }
+
+        window.addEventListener('load', () => moveSlider(links[0]));
+        window.addEventListener('resize', () => moveSlider(document.querySelector('.nav-link.active')));
+
+        links.forEach(link => {
+            link.addEventListener('click', () => moveSlider(link));
+        });
+
+        window.addEventListener('scroll', () => {
+            let current = "";
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.pageYOffset >= sectionTop - 300) {
+                    current = section.getAttribute('id');
+                }
+            });
+            links.forEach(link => {
+                if (link.getAttribute('href').includes(current)) {
+                    moveSlider(link);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
